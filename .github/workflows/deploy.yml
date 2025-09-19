@@ -1,0 +1,25 @@
+name: Deploy POS System
+
+on:
+  push:
+    branches:
+      - main  # or your default branch
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v3
+
+      - name: Set up SSH
+        uses: webfactory/ssh-agent@v0.8.1
+        with:
+          ssh-private-key: ${{ secrets.EC2_SSH_KEY }}
+
+      - name: Deploy to EC2
+        run: |
+          ssh -o StrictHostKeyChecking=no ec2-user@3.25.83.77 \
+          "cd /home/ec2-user/pos_system && git pull && /home/ec2-user/pos_system/venv/bin/pip install -r requirements.txt && /home/ec2-user/pos_system/venv/bin/gunicorn --chdir /home/ec2-user/pos_system --bind 0.0.0.0:5000 wsgi:app"
+
