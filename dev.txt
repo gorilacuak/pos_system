@@ -1,0 +1,12 @@
+*********************
+* This mod develop by Syukri Ramli
+* The idea is to devlop a skeliton using ORM
+* want to make it can be configure for table book
+*********************
+
+Module
+
+1. Login
+2. Pos
+3. Product
+4. Configuration

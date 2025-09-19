@@ -1,0 +1,83 @@
+<!-- templates/pos.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>POS System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/pos.css') }}">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+    <div class="pos-container">
+        <!-- Left panel: Product Grid -->
+        <div class="panel panel-left">
+            <h2>Products</h2>
+            
+            <!-- Search Bar -->
+            <input type="text" id="searchProduct" placeholder="Search Product..." />
+
+            <!-- Category Filter (Hardcoded for now) -->
+            <div class="category-filter">
+                <button class="category-btn" data-category="all">All</button>
+                <button class="category-btn" data-category="Household">Household</button>
+                <button class="category-btn" data-category="Food">Food</button>
+                <button class="category-btn" data-category="Beverages">Beverages</button>
+            </div>
+
+            <!-- Product Grid -->
+            <div class="product-grid">
+                {% for product in products %}
+                <div class="product-card" 
+                    data-id="{{ product.id }}" 
+                    data-name="{{ product.product_name }}" 
+                    data-price="{{ product.price }}"
+                    data-category="{{ product.category_name if product.category_name else 'Uncategorized' }}">
+     
+                    <!-- Product Thumbnail -->
+                    <img src="{{ url_for('static', filename='uploads/' + product.image_filename) }}" 
+                        alt="{{ product.product_name }}" class="product-thumb" />
+                    
+                    <p>{{ product.product_name }}</p>
+                    <p>RM{{ product.price }}</p>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- Right panel: Cart -->
+        <div class="panel panel-right">
+            <h2>Cart</h2>
+            <table id="cartTable">
+                <thead>
+                    <tr>
+                        <th>Item</th>
+                        <th>Qty</th>
+                        <th>Price</th>
+                        <th>Total</th>
+                        <th>Remove</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+            <div class="cart-summary">
+                <p>Total(RM): <span id="cartTotal">0.00</span></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bottom Panel: Payment -->
+    <div class="panel panel-bottom">
+        <h3>Payment</h3>
+        <label for="paymentType">Payment Type:</label>
+        <select id="paymentType">
+            <option value="cash">Cash</option>
+            <option value="card">Card</option>
+        </select>
+        <label for="tendered">Amount Tendered:</label>
+        <input type="number" id="tendered" placeholder="Enter amount tendered" />
+        <button id="checkoutBtn">Checkout</button>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/pos.js') }}"></script>
+</body>
+</html>

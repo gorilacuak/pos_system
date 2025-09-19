@@ -1,0 +1,35 @@
+<h2>Configuration Page</h2>
+
+<!-- Add User Form -->
+<form method="POST">
+  <h3>Add User</h3>
+  <input type="text" name="username" placeholder="Username" required>
+  <select name="role">
+    <option value="cashier">Cashier</option>
+    <option value="admin">Admin</option>
+  </select>
+  <input type="password" name="password" placeholder="Password" required>
+  <button type="submit" name="save_user">Add User</button>
+</form>
+
+<hr>
+
+<!-- Configuration Form -->
+<form method="POST">
+  <h3>System Configuration</h3>
+  <input type="text" name="store_name" value="{{ config.get('store_name', '') }}" placeholder="Store Name">
+  <input type="text" name="currency" value="{{ config.get('currency', '') }}" placeholder="Currency">
+  <input type="number" step="0.01" name="tax_rate" value="{{ config.get('tax_rate', '') }}" placeholder="Tax Rate">
+  <textarea name="receipt_footer">{{ config.get('receipt_footer', '') }}</textarea>
+  <button type="submit" name="save_config">Save Configuration</button>
+</form>
+
+<hr>
+
+<!-- List Users -->
+<h3>Existing Users</h3>
+<ul>
+  {% for user in users %}
+    <li>{{ user.username }} - {{ user.role }}</li>
+  {% endfor %}
+</ul>
